@@ -52,10 +52,10 @@ da navegação.
 Requisitos: Ruby 4.0 (via [mise](https://mise.jdx.dev)) e Docker.
 
 ```bash
-docker compose up -d          # PostgreSQL na 5432
+docker compose up -d          # PostgreSQL na 5433 (a 5432 fica livre p/ outro projeto)
 bin/rails db:prepare          # cria o banco e aplica as migrations
 bin/rails db:seed             # primeiro usuário (a senha é impressa uma vez)
-bin/dev                       # http://localhost:3000
+bin/dev                       # http://localhost:3001
 ```
 
 Para popular com dados fictícios variados e ver as telas cheias:

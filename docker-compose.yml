@@ -12,8 +12,10 @@ services:
       POSTGRES_USER: denfis
       POSTGRES_PASSWORD: denfis
       POSTGRES_DB: denfis_development
+    # 5433 no host (dentro do container segue 5432): a 5432 fica com o Konverta,
+    # que roda nesta mesma máquina, e os dois sobem juntos sem brigar.
     ports:
-      - "127.0.0.1:5432:5432"
+      - "127.0.0.1:5433:5432"
     volumes:
       # A imagem 18+ quer o mount na raiz e cria o subdiretório da versão
       # dentro dela; apontar para /data como nas imagens <=17 faz o container

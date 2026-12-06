@@ -13,12 +13,17 @@ default: &default
 # DENFIS_DATABASE_NAME troca o banco sem mexer neste arquivo. É o que o
 # bin/share usa para gravar os testadores num banco só do protótipo, e não no
 # de desenvolvimento — assim o pg_dump dele sai limpo para subir no servidor.
+# Em desenvolvimento e teste o default é a 5433, a porta que o docker-compose
+# publica (a 5432 da máquina fica com o Konverta). Produção e Windows não usam
+# o default: o Kamal e o lançador passam DENFIS_DATABASE_PORT.
 development:
   <<: *default
+  port: <%= ENV.fetch("DENFIS_DATABASE_PORT", 5433) %>
   database: <%= ENV.fetch("DENFIS_DATABASE_NAME", "denfis_development") %>
 
 test:
   <<: *default
+  port: <%= ENV.fetch("DENFIS_DATABASE_PORT", 5433) %>
   database: denfis_test
 
 production:

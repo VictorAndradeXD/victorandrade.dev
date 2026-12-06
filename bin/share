@@ -23,6 +23,9 @@ if ! command -v cloudflared >/dev/null 2>&1; then
   exit 1
 fi
 
+# Mesma porta do bin/dev (exec no fim): o túnel aponta para onde o Rails sobe.
+export PORT="${PORT:-3001}"
+
 LOG="$(mktemp -t denfis-tunnel.XXXXXX.log)"
 TUNNEL_PID=""
 
@@ -41,7 +44,7 @@ until docker exec denfis-pg pg_isready -U denfis >/dev/null 2>&1; do sleep 1; do
 bin/rails prototipo:preparar >/dev/null
 
 echo "Abrindo o túnel..."
-cloudflared tunnel --url http://localhost:3000 --no-autoupdate >"$LOG" 2>&1 &
+cloudflared tunnel --url "http://localhost:$PORT" --no-autoupdate >"$LOG" 2>&1 &
 TUNNEL_PID=$!
 
 # O cloudflared imprime a URL sorteada no log alguns segundos depois de subir.

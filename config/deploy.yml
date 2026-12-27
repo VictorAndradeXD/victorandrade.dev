@@ -86,11 +86,6 @@ accessories:
       # está documentada no docker-compose.yml de desenvolvimento.
       - data:/var/lib/postgresql
 
-volumes:
-  # Anexos do Active Storage (config.active_storage.service = :local).
-  # Sem este volume, todo deploy apagaria os arquivos enviados.
-  - "denfis_storage:/rails/storage"
-
 aliases:
   console: app exec --interactive --reuse "bin/rails console"
   shell: app exec --interactive --reuse "bash"

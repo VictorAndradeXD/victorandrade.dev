@@ -45,6 +45,7 @@ jobs:
         env:
           RAILS_ENV: desktop
           SECRET_KEY_BASE_DUMMY: "1"
+          BUILD_ASSETS: "1"
         run: ruby bin/rails assets:precompile
 
       - name: Postgres portátil

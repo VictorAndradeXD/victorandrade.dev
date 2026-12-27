@@ -73,7 +73,7 @@ Atualizar = rodar um instalador mais novo por cima: o banco fica em
 - `packaging/windows/denfis.iss` — o instalador (Inno Setup). Precisa ficar em
   UTF-8 **com BOM**, senão os acentos saem quebrados.
 - `packaging/windows/teste_fumaca.rb` — o primeiro acesso, como o CI o executa.
-- `config/environments/desktop.rb` — produção sem SSL, sem SMTP, só localhost.
+- `config/environments/desktop.rb` — produção sem SSL, só localhost.
 
 ## Subir para o servidor
 

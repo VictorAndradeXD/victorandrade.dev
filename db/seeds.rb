@@ -6,8 +6,8 @@
 # Sem DENFIS_SEED_PASSWORD, uma senha aleatória é gerada e impressa uma vez.
 
 # Endereço de desenvolvimento. O domínio `.test` é reservado pela RFC 2606 e não
-# pode ser registrado por ninguém: um e-mail de recuperação de senha disparado
-# por engano não tem como chegar na caixa de um estranho. Por isso não é .com.
+# pode ser registrado por ninguém: a conta de desenvolvimento nunca aponta para a
+# caixa de um estranho. Por isso não é .com.
 # Quando o endereço real for definido, troque aqui ou passe DENFIS_SEED_EMAIL.
 email = ENV.fetch("DENFIS_SEED_EMAIL", "admin@app.test")
 password = ENV["DENFIS_SEED_PASSWORD"].presence || SecureRandom.alphanumeric(16)

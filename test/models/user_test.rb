@@ -84,7 +84,7 @@ class UserTest < ActiveSupport::TestCase
     assert_not User.new(email_address: "nao-e-email", password: "senha-bem-comprida").valid?
   end
 
-  test "trocar a senha invalida o link de recuperação já emitido" do
+  test "trocar a senha invalida o link de definir senha já emitido" do
     token = @user.password_reset_token
     assert_equal @user, User.find_by_password_reset_token!(token)
 

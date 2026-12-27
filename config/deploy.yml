@@ -54,16 +54,11 @@ env:
     # é o suficiente para o uso previsto e mantém a memória previsível.
     RAILS_MAX_THREADS: 3
 
-    # Usado pelo mailer e pela proteção de Host em production.rb.
+    # Usado pela proteção de Host em production.rb.
     APP_HOST: victorandrade.dev
   secret:
     - RAILS_MASTER_KEY
     - DENFIS_DATABASE_PASSWORD
-    # Credenciais do SMTP externo. Não envie e-mail pelo IP do VPS: uma parte
-    # das faixas da RackNerd tem reputação ruim e a recuperação de senha
-    # simplesmente não chega.
-    - SMTP_USER_NAME
-    - SMTP_PASSWORD
 
 accessories:
   db:

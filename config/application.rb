@@ -1,13 +1,13 @@
 require_relative "boot"
 
-# Só o que o app usa. Ficam de fora Active Storage, Action Cable, Action Text e
-# Action Mailbox; para ter anexos um dia, religue "active_storage/engine".
+# Só o que o app usa. Ficam de fora Active Storage, Action Cable, Action Text,
+# Action Mailbox e Action Mailer (o app não envia e-mail). Para ter anexos um
+# dia, religue "active_storage/engine".
 require "rails"
 require "active_model/railtie"
 require "active_job/railtie"
 require "active_record/railtie"
 require "action_controller/railtie"
-require "action_mailer/railtie"
 require "action_view/railtie"
 require "rails/test_unit/railtie"
 

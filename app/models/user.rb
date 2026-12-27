@@ -39,8 +39,8 @@ class User < ApplicationRecord
   }, if: -> { @password.present? }
   validate  :password_matches_confirmation
 
-  # O token de reset morre junto com a senha antiga: trocar a senha invalida
-  # qualquer link de recuperação que ainda esteja num e-mail por aí.
+  # Token do link de definir senha (primeiro acesso no Windows). Morre junto com
+  # a senha antiga: trocar a senha invalida qualquer link já emitido.
   generates_token_for :password_reset, expires_in: 15.minutes do
     password_digest&.last(10)
   end
@@ -81,8 +81,8 @@ class User < ApplicationRecord
     end
   end
 
-  # O has_secure_password definia estes três por trás dos panos; o
-  # PasswordsController e o PasswordsMailer dependem deles.
+  # O has_secure_password definia estes por trás dos panos; o PasswordsController
+  # e o lib/tasks/prototipo.rake dependem deles.
   def password_reset_token = generate_token_for(:password_reset)
 
   def self.find_by_password_reset_token(token)

@@ -67,7 +67,8 @@ bin/rails denfis:demo         # apaga os dados financeiros do usuário e recria
 Outros comandos:
 
 ```bash
-bin/rails 'denfis:create_user[email@exemplo.com]'   # cria o segundo usuário
+EMAIL=pessoa@exemplo.com bin/rails denfis:acesso     # cria outro usuário
+EMAIL=pessoa@exemplo.com bin/rails denfis:senha      # troca a senha (não há "esqueci a senha")
 bin/rubocop                                          # lint
 ```
 

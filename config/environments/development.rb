@@ -28,17 +28,6 @@ Rails.application.configure do
   # Change to :null_store to avoid any caching.
   config.cache_store = :memory_store
 
-  # Store uploaded files on the local file system (see config/storage.yml for options).
-
-  # Don't care if the mailer can't send.
-  config.action_mailer.raise_delivery_errors = false
-
-  # Make template changes take effect immediately.
-  config.action_mailer.perform_caching = false
-
-  # Set localhost to be used by links generated in mailer templates.
-  config.action_mailer.default_url_options = { host: "localhost", port: ENV.fetch("PORT", 3001).to_i }
-
   # Print deprecation notices to the Rails logger.
   config.active_support.deprecation = :log
 
@@ -101,15 +90,9 @@ Rails.application.configure do
     #    quem o visitasse.
     config.hosts << tunnel_host
 
-    # 4. TOMADA DE CONTA. Os previews de mailer ficam montados em
-    #    /rails/mailers SEM autenticação, e o preview de recuperação de senha
-    #    renderiza o e-mail de um usuário REAL — com um token de reset válido
-    #    dentro. Quem tivesse a URL copiava o link e entrava na conta.
-    config.action_mailer.show_previews = false
-
-    # 5. E o resto da família. Além dos previews, o Rails monta em
-    #    desenvolvimento o conductor do Action Mailbox (escrita sem
-    #    autenticação) e o /rails/info (rotas e versões de gem). Em vez de
+    # 4. PÁGINAS INTERNAS. O Rails monta em desenvolvimento, SEM autenticação,
+    #    o /rails/info (rotas e versões de gem) e, conforme os frameworks
+    #    ligados, previews de e-mail e o conductor do Action Mailbox. Em vez de
     #    tapar um a um e esquecer o próximo que aparecer numa atualização do
     #    Rails, /rails/* inteiro devolve 404. O healthcheck não é afetado: ele
     #    responde em /up, fora desse prefixo. Seguro aqui porque a app não usa

@@ -25,4 +25,24 @@ namespace :denfis do
     puts "Senha: #{password}" if ENV["SENHA"].blank?
     puts "As finanças dele são separadas das suas — o Denfis escopa tudo por usuário."
   end
+
+  # Substitui o "esqueci a senha" por e-mail. Um UPDATE direto no banco não
+  # serve: a coluna guarda o hash Argon2id, não a senha.
+  desc "Troca a senha de um usuário e desbloqueia a conta. EMAIL=... [SENHA=...]"
+  task senha: :environment do
+    email = ENV["EMAIL"].presence&.strip&.downcase
+    abort "Informe o e-mail: EMAIL=pessoa@exemplo.com bin/rails denfis:senha" if email.blank?
+
+    user = User.find_by(email_address: email)
+    abort "Usuário #{email} não encontrado." if user.nil?
+
+    password = ENV["SENHA"].presence || SecureRandom.alphanumeric(16)
+    unless user.update(password: password, password_confirmation: password, failed_attempts: 0, locked_until: nil)
+      abort "Senha não alterada: #{user.errors.full_messages.to_sentence}"
+    end
+    user.sessions.destroy_all
+
+    puts "Senha de #{email} alterada. As sessões abertas foram encerradas."
+    puts "Senha: #{password}" if ENV["SENHA"].blank?
+  end
 end

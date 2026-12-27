@@ -1,6 +1,6 @@
 Rails.application.routes.draw do
   resource  :session
-  resources :passwords, param: :token
+  resources :passwords, param: :token, only: %i[edit update]
 
   # O portfólio é a home do site. Denfis, blog e o módulo contábil ficam cada
   # um sob o seu próprio prefixo.

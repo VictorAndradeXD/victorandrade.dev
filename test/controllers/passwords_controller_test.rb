@@ -3,27 +3,15 @@ require "test_helper"
 class PasswordsControllerTest < ActionDispatch::IntegrationTest
   setup { @user = users(:one) }
 
-  test "new" do
-    get new_password_path
-    assert_response :success
-  end
+  test "não existe pedido de recuperação por e-mail" do
+    get "/passwords/new"
+    assert_response :not_found
 
-  test "create" do
-    post passwords_path, params: { email_address: @user.email_address }
-    assert_enqueued_email_with PasswordsMailer, :reset, args: [ @user ]
-    assert_redirected_to new_session_path
+    post "/passwords", params: { email_address: @user.email_address }
+    assert_response :not_found
 
-    follow_redirect!
-    assert_notice "instruções foram enviadas"
-  end
-
-  test "create for an unknown user redirects but sends no mail" do
-    post passwords_path, params: { email_address: "missing-user@example.com" }
-    assert_enqueued_emails 0
-    assert_redirected_to new_session_path
-
-    follow_redirect!
-    assert_notice "instruções foram enviadas"
+    get new_session_path
+    assert_select "a", text: /esqueci/i, count: 0
   end
 
   test "edit" do
@@ -33,10 +21,10 @@ class PasswordsControllerTest < ActionDispatch::IntegrationTest
 
   test "edit with invalid password reset token" do
     get edit_password_path("invalid token")
-    assert_redirected_to new_password_path
+    assert_redirected_to new_session_path
 
     follow_redirect!
-    assert_notice "link de recuperação é inválido"
+    assert_notice "link para definir a senha é inválido"
   end
 
   test "update" do

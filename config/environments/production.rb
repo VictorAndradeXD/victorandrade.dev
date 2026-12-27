@@ -1,6 +1,7 @@
 require "active_support/core_ext/integer/time"
 
-# Domínio público da aplicação. Definido em config/deploy.yml; o default cobre o
+# Domínio público da aplicação, usado na proteção de Host lá embaixo. Vem de
+# config/deploy.yml para o mesmo build servir qualquer domínio; o default cobre o
 # `assets:precompile` do build da imagem, que roda sem variáveis de ambiente.
 APP_HOST = ENV.fetch("APP_HOST", "victorandrade.dev")
 
@@ -24,8 +25,6 @@ Rails.application.configure do
 
   # Enable serving of images, stylesheets, and JavaScripts from an asset server.
   # config.asset_host = "http://assets.example.com"
-
-  # Store uploaded files on the local file system (see config/storage.yml for options).
 
   # Assume all access to the app is happening through a SSL-terminating reverse proxy.
   config.assume_ssl = true
@@ -57,27 +56,6 @@ Rails.application.configure do
 
   # Replace the default in-process and non-durable queuing backend for Active Job.
   # config.active_job.queue_adapter = :resque
-
-  # Ignore bad email addresses and do not raise email delivery errors.
-  # Set this to true and configure the email server for immediate delivery to raise delivery errors.
-  # config.action_mailer.raise_delivery_errors = false
-
-  # O host vem do ambiente (APP_HOST, definido em config/deploy.yml) para o mesmo
-  # build servir qualquer domínio sem recompilar a imagem. O default existe
-  # porque o `assets:precompile` do Dockerfile carrega este arquivo sem APP_HOST
-  # definido — um ENV.fetch sem default quebraria o build da imagem.
-  config.action_mailer.default_url_options = { host: APP_HOST }
-
-  # SMTP externo, não o IP do VPS. Servidor doméstico ou VPS barato manda e-mail
-  # direto para o spam — e a recuperação de senha depende disto funcionar.
-  config.action_mailer.smtp_settings = {
-    address:        ENV.fetch("SMTP_ADDRESS", "smtp.resend.com"),
-    port:           ENV.fetch("SMTP_PORT", 587).to_i,
-    user_name:      ENV["SMTP_USER_NAME"],
-    password:       ENV["SMTP_PASSWORD"],
-    authentication: :plain,
-    enable_starttls_auto: true
-  }
 
   # Enable locale fallbacks for I18n (makes lookups for any locale fall back to
   # the I18n.default_locale when a translation cannot be found).

@@ -1,19 +1,10 @@
+# Tela de definir senha, aberta por um link com token. Não há "esqueci a senha"
+# por e-mail: são poucas contas, e o dono troca com `bin/rails denfis:senha`.
+# Quem usa este link é o primeiro acesso da versão de Windows
+# (lib/tasks/prototipo.rake).
 class PasswordsController < ApplicationController
   allow_unauthenticated_access
-  before_action :set_user_by_token, only: %i[ edit update ]
-  rate_limit to: 5, within: 2.minutes, only: :create,
-             with: -> { redirect_to new_password_path, alert: "Muitas tentativas. Aguarde alguns minutos." }
-
-  def new
-  end
-
-  def create
-    if user = User.find_by(email_address: params[:email_address])
-      PasswordsMailer.reset(user).deliver_later
-    end
-
-    redirect_to new_session_path, notice: "Se existir uma conta com esse e-mail, as instruções foram enviadas."
-  end
+  before_action :set_user_by_token
 
   def edit
   end
@@ -31,6 +22,6 @@ class PasswordsController < ApplicationController
     def set_user_by_token
       @user = User.find_by_password_reset_token!(params[:token])
     rescue ActiveSupport::MessageVerifier::InvalidSignature
-      redirect_to new_password_path, alert: "O link de recuperação é inválido ou expirou."
+      redirect_to new_session_path, alert: "O link para definir a senha é inválido ou expirou."
     end
 end
